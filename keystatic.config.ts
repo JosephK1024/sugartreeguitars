@@ -22,11 +22,13 @@ export default config({
       format: { contentField: "content" },
       entryLayout: "content",
       schema: {
+        // ——— The essentials ———
         title: fields.slug({
           name: { label: "Title", description: "e.g. Hawaiian Koa 000 — 12 Fret" },
         }),
         status: fields.select({
           label: "Status",
+          description: "Available + a price shows the buy button. Sold/In Progress hide it.",
           options: [
             { label: "In Progress", value: "in-progress" },
             { label: "Available", value: "available" },
@@ -36,31 +38,10 @@ export default config({
           ],
           defaultValue: "in-progress",
         }),
-        year: fields.number({ label: "Year" }),
-        serial: fields.text({ label: "Serial number", validation: { isRequired: false } }),
-        summary: fields.text({
-          label: "Summary",
-          description: "One or two sentences shown on the build page hero.",
-          multiline: true,
+        price: fields.number({
+          label: "Price (USD)",
+          description: "Only shown when status is Available.",
           validation: { isRequired: false },
-        }),
-        body: fields.text({ label: "Body shape", description: "e.g. 000, Parlor, Dreadnought" }),
-        top: fields.text({ label: "Top wood" }),
-        back_sides: fields.text({ label: "Back & sides" }),
-        neck: fields.text({ label: "Neck" }),
-        fretboard: fields.text({ label: "Fretboard" }),
-        bridge: fields.text({ label: "Bridge" }),
-        bracing: fields.text({ label: "Bracing", validation: { isRequired: false } }),
-        scale: fields.text({ label: "Scale length", validation: { isRequired: false } }),
-        frets_to_body: fields.number({ label: "Frets to body join" }),
-        nut_width: fields.text({ label: "Nut width", validation: { isRequired: false } }),
-        string_set: fields.text({ label: "String set", validation: { isRequired: false } }),
-        glue: fields.text({ label: "Glue strategy", validation: { isRequired: false } }),
-        construction: fields.text({ label: "Construction method", validation: { isRequired: false } }),
-        price: fields.number({ label: "Price (USD)" }),
-        experimental: fields.checkbox({
-          label: "Experimental build",
-          defaultValue: false,
         }),
         published: fields.checkbox({
           label: "Published",
@@ -79,11 +60,50 @@ export default config({
             itemLabel: () => "Photo",
           }
         ),
+        summary: fields.text({
+          label: "Summary",
+          description: "One or two sentences shown on the build page hero.",
+          multiline: true,
+          validation: { isRequired: false },
+        }),
         video_url: fields.url({
           label: "Video URL",
           description:
             "YouTube or Vimeo link, or a direct link to an .mp4 (S3, CloudFront) — shown as a player.",
           validation: { isRequired: false },
+        }),
+
+        // ——— Specifications (all optional — fill in what you know) ———
+        body: fields.text({
+          label: "Body shape",
+          description: "e.g. 000, Parlor, Dreadnought",
+          validation: { isRequired: false },
+        }),
+        top: fields.text({ label: "Top wood", validation: { isRequired: false } }),
+        back_sides: fields.text({ label: "Back & sides", validation: { isRequired: false } }),
+        neck: fields.text({ label: "Neck", validation: { isRequired: false } }),
+        fretboard: fields.text({ label: "Fretboard", validation: { isRequired: false } }),
+        bridge: fields.text({ label: "Bridge", validation: { isRequired: false } }),
+        bracing: fields.text({ label: "Bracing", validation: { isRequired: false } }),
+        scale: fields.text({ label: "Scale length", validation: { isRequired: false } }),
+        frets_to_body: fields.number({
+          label: "Frets to body join",
+          validation: { isRequired: false },
+        }),
+        nut_width: fields.text({ label: "Nut width", validation: { isRequired: false } }),
+        string_set: fields.text({ label: "String set", validation: { isRequired: false } }),
+        glue: fields.text({ label: "Glue strategy", validation: { isRequired: false } }),
+        construction: fields.text({
+          label: "Construction method",
+          validation: { isRequired: false },
+        }),
+
+        // ——— Housekeeping ———
+        year: fields.number({ label: "Year", validation: { isRequired: false } }),
+        serial: fields.text({ label: "Serial number", validation: { isRequired: false } }),
+        experimental: fields.checkbox({
+          label: "Experimental build",
+          defaultValue: false,
         }),
         hero_caption: fields.text({
           label: "Hero image caption",

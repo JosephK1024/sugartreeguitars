@@ -27,7 +27,7 @@ export default function HomePage() {
             </h1>
             <p className="mt-6 text-lg text-ink/80 max-w-prose leading-relaxed">
               Handcrafted acoustic guitars built with an engineer&rsquo;s precision, a
-              musician&rsquo;s ear, and a philosopher&rsquo;s refusal to accept convention.
+              musician&rsquo;s ear, and a desire to deliver a lasting voice to others.
             </p>
             <div className="mt-8 flex gap-4">
               <Link
@@ -57,11 +57,11 @@ export default function HomePage() {
       {/* Introduction */}
       <section className="mx-auto max-w-3xl px-6 py-20 text-lg leading-relaxed text-ink/85">
         <p>
-          SugarTree Guitars are built one at a time, in small batches of eight annually,
-          by a builder who believes that extraordinary sound begins long before the first
-          brace is glued. Four guitars each year push the boundaries of what acoustic
-          instruments can be. Four are available by commission or sale to players who know
-          the difference. And four go to musicians who need them most.
+          SugarTree Guitars are built one at a time using extraordinary materials using skills and knowledge 
+          handed down and shared among luthiers across the world and throughout history.  Wood selections are sourced
+          and paired based on tonal qualities rather than aesthetic characteristics and constructed using the best methods 
+          available.  Each build strives to improve upon the last; longer sustain, clearer note separation, and better 
+          feel in the player's hands.  
         </p>
       </section>
 
@@ -174,7 +174,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-4xl px-6 py-20 text-center">
           <h2 className="font-serif text-4xl md:text-5xl">Give the Unheard a Voice.</h2>
           <p className="mt-6 text-lg leading-relaxed text-cream/85 max-w-prose mx-auto">
-            A guitar placed in the hands of a musician who has never held a truly great
+            A guitar placed in the hands of an aspiring musician who has never owned a truly great
             instrument is not charity. It is an act of listening &mdash; an acknowledgment
             that the voice was always there, waiting for the right resonance to release it.
           </p>

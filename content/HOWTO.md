@@ -8,8 +8,8 @@ the site (~2 minutes).
    get wrong, and it handles photos for you. Use this unless you have a reason
    not to.
 2. **Editing the files by hand** on github.com. Everything lives as MDX in
-   `content/builds/` and `content/articles/`. Useful for bulk edits, or for the
-   one field the admin doesn't expose.
+   `content/builds/`, `content/articles/`, and `content/pages/`. Useful for
+   bulk edits, or for the one field the admin doesn't expose.
 
 ---
 
@@ -21,15 +21,26 @@ save is committed to `main` as you, and the site rebuilds itself.
 Running the site locally (`npm run dev`) instead? Then `localhost:3000/keystatic`
 needs no login and edits the files on your own machine.
 
-The sidebar has two collections:
+The sidebar has two collections and three single pages:
 
 - **Guitars** → the build pages at `/builds`
 - **Notes** → the articles at `/articles`
+- **About**, **Philosophy**, **Giving** → the single pages at `/about`,
+  `/philosophy`, and `/giving`
 
 Click a collection to see everything in it, click an entry to edit it, or use
 **New** to add one. The editor puts the long-form text on the left and all the
 fields on the right. **Save** (top right) commits. The trash icon beside it
 deletes the entry.
+
+### The single pages
+
+About, Philosophy, and Giving open straight into the editor — there's only one
+of each. Change the words, swap the photo, Save. In the page body, `---` on its
+own line draws a section divider, and a **Heading 2** starts a new titled
+section. On Philosophy, the title-plus-paragraph grid at the top is the
+**Philosophy summary** list, and each Heading 2 in the body becomes its own
+section of The Build System.
 
 ---
 

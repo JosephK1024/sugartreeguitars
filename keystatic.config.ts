@@ -1,4 +1,4 @@
-import { config, collection, fields } from "@keystatic/core";
+import { config, collection, fields, singleton } from "@keystatic/core";
 
 const isProd = !!process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG;
 
@@ -12,6 +12,111 @@ export default config({
 
   ui: {
     brand: { name: "SugarTree Guitars" },
+  },
+
+  singletons: {
+    about: singleton({
+      label: "About",
+      path: "content/pages/about",
+      format: { contentField: "content" },
+      entryLayout: "content",
+      schema: {
+        title: fields.text({ label: "Page title", defaultValue: "About the Builder" }),
+        photo: fields.image({
+          label: "Photo",
+          directory: "public/images",
+          publicPath: "/images",
+          validation: { isRequired: false },
+        }),
+        photo_alt: fields.text({
+          label: "Photo description",
+          description: "Short description of the photo for screen readers.",
+          validation: { isRequired: false },
+        }),
+        content: fields.mdx({
+          label: "Page content",
+          description: "Use --- for section dividers and ## for headings.",
+        }),
+      },
+    }),
+
+    philosophy: singleton({
+      label: "Philosophy",
+      path: "content/pages/philosophy",
+      format: { contentField: "content" },
+      schema: {
+        title: fields.text({ label: "Page title", defaultValue: "Build Philosophy" }),
+        intro: fields.text({
+          label: "Intro",
+          description: "Short line under the page title.",
+          multiline: true,
+          validation: { isRequired: false },
+        }),
+        photo: fields.image({
+          label: "Photo",
+          directory: "public/images",
+          publicPath: "/images",
+          validation: { isRequired: false },
+        }),
+        photo_alt: fields.text({
+          label: "Photo description",
+          validation: { isRequired: false },
+        }),
+        summary: fields.array(
+          fields.object({
+            title: fields.text({ label: "Title" }),
+            body: fields.text({ label: "Body", multiline: true }),
+          }),
+          {
+            label: "Philosophy summary",
+            description: "The title + paragraph pairs shown in the grid at the top.",
+            itemLabel: (props) => props.fields.title.value || "Principle",
+          }
+        ),
+        build_system_heading: fields.text({
+          label: "Deep-dive heading",
+          defaultValue: "The Build System",
+        }),
+        build_system_intro: fields.text({
+          label: "Deep-dive intro",
+          multiline: true,
+          validation: { isRequired: false },
+        }),
+        content: fields.mdx({
+          label: "Deep-dive sections",
+          description: "Each ## heading starts a new section of The Build System.",
+        }),
+      },
+    }),
+
+    giving: singleton({
+      label: "Giving",
+      path: "content/pages/giving",
+      format: { contentField: "content" },
+      entryLayout: "content",
+      schema: {
+        title: fields.text({ label: "Page title", defaultValue: "Give the Unheard a Voice." }),
+        intro: fields.text({
+          label: "Intro",
+          description: "Large text under the page title.",
+          multiline: true,
+          validation: { isRequired: false },
+        }),
+        photo: fields.image({
+          label: "Photo",
+          directory: "public/images",
+          publicPath: "/images",
+          validation: { isRequired: false },
+        }),
+        photo_alt: fields.text({
+          label: "Photo description",
+          validation: { isRequired: false },
+        }),
+        content: fields.mdx({
+          label: "Page content",
+        }),
+      },
+    }),
   },
 
   collections: {

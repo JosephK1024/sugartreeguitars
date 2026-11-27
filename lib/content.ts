@@ -142,3 +142,29 @@ export function formatPrice(price?: number, currency = "USD"): string | null {
     maximumFractionDigits: 0,
   }).format(price);
 }
+
+export type PageFrontmatter = {
+  title: string;
+  intro?: string;
+  photo?: string;
+  photo_alt?: string;
+  summary?: { title: string; body: string }[];
+  build_system_heading?: string;
+  build_system_intro?: string;
+};
+
+export type Page = PageFrontmatter & { content: string };
+
+const PAGES_DIR = path.join(process.cwd(), "content", "pages");
+
+/** Load a singleton page (about, philosophy, giving) edited through Keystatic. */
+export function getPage(name: string): Page | null {
+  const file = ["mdx", "md"]
+    .map((ext) => path.join(PAGES_DIR, `${name}.${ext}`))
+    .find((f) => fs.existsSync(f));
+  if (!file) return null;
+  const { data, content } = matter(fs.readFileSync(file, "utf-8"));
+  const fm = data as PageFrontmatter;
+  if (fm.photo) fm.photo = resolveImagePath(fm.photo, `pages/${name}`);
+  return { ...fm, content };
+}

@@ -1,0 +1,42 @@
+name: Optimize images
+
+# The Keystatic admin in production commits photos straight to this repo at
+# full camera size. This workflow resizes anything new under public/images
+# and commits the result back. The follow-up push triggers Amplify to deploy
+# the slimmed images; a second workflow run then finds nothing to change.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "public/images/**"
+
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install sharp
+        run: npm install --no-save --no-audit --no-fund sharp@^0.34
+
+      - name: Resize oversized images
+        run: node scripts/optimize-images.mjs
+
+      - name: Commit resized images
+        run: |
+          if git diff --quiet; then
+            echo "No images needed resizing."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/images
+          git commit -m "perf(images): auto-resize uploaded photos"
+          git push

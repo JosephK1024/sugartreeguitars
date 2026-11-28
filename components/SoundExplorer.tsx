@@ -210,8 +210,10 @@ function pairingOutcome(topTier: Tier, backCharacter: Character): string {
 
 export function SoundExplorer() {
   const [mode, setMode] = useState<Mode>("steel");
-  const [topName, setTopName] = useState(TOP_WOODS[0].name);
-  const [backName, setBackName] = useState(BACK_SIDES_WOODS[0].name);
+  const [steelTop, setSteelTop] = useState(TOP_WOODS[0].name);
+  const [steelBack, setSteelBack] = useState(BACK_SIDES_WOODS[0].name);
+  const [classicalTop, setClassicalTop] = useState("Port Orford cedar");
+  const [classicalBack, setClassicalBack] = useState("Indian rosewood");
   const [bodyName, setBodyName] = useState(BODY_SHAPES[2].name);
   const [steelScale, setSteelScale] = useState(STEEL_SCALES[1].name);
   const [classicalScale, setClassicalScale] = useState(CLASSICAL_SCALES[0].name);
@@ -219,6 +221,10 @@ export function SoundExplorer() {
   const [steelBracing, setSteelBracing] = useState(STEEL_BRACING[0].name);
   const [classicalBracing, setClassicalBracing] = useState(CLASSICAL_BRACING[0].name);
 
+  const topName = mode === "steel" ? steelTop : classicalTop;
+  const setTopName = mode === "steel" ? setSteelTop : setClassicalTop;
+  const backName = mode === "steel" ? steelBack : classicalBack;
+  const setBackName = mode === "steel" ? setSteelBack : setClassicalBack;
   const scales = mode === "steel" ? STEEL_SCALES : CLASSICAL_SCALES;
   const bracings = mode === "steel" ? STEEL_BRACING : CLASSICAL_BRACING;
   const scaleName = mode === "steel" ? steelScale : classicalScale;
@@ -321,7 +327,9 @@ export function SoundExplorer() {
         <div className="text-xs uppercase tracking-widest text-bark-500 mb-2">
           What it would sound like
         </div>
-        <p className="font-serif text-lg text-bark-600 leading-relaxed">{description}</p>
+        <p className="font-serif text-lg text-bark-600 leading-relaxed lining-nums">
+          {description}
+        </p>
       </div>
     </div>
   );
